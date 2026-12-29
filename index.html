@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carol Aleluia | Nails design</title>
+<meta name="description" content="Carol Aleluia | Nails design em Taperoá-BA e Jacobina-BA. Postiças realistas e esmaltação em gel. Agende pelo WhatsApp.">
+<meta property="og:title" content="Carol Aleluia | Nails design">
+<meta property="og:description" content="Postiças realistas e esmaltação em gel em Taperoá-BA e Jacobina-BA.">
+<meta property="og:image" content="hero.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="carol.jpg">
+<style>
+@font-face{font-family:'Cormorant';src:url('cormorant.woff2') format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Cormorant';src:url('cormorant-italico.woff2') format('woff2');font-style:italic;font-weight:300 700;font-display:swap}
+@font-face{font-family:'Jost';src:url('jost.woff2') format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Caveat';src:url('caveat.woff2') format('woff2');font-weight:400 700;font-display:swap}
+:root{
+  --vinho:#5A1B2E; --vinho-2:#3A0F1E; --vinho-3:#7A2A42;
+  --creme:#FBF6F1; --creme-2:#F5EAE1; --areia:#EAD9CB;
+  --dourado:#C9A24B; --dourado-claro:#E6C98A;
+  --texto:#3E2C31; --suave:#8B7078; --linha:#EADCD2;
+  --sombra:0 18px 40px -18px rgba(58,15,30,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--creme);color:var(--texto);font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Cormorant',Georgia,serif;font-weight:500;letter-spacing:.01em}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+/* ---------- topo ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(251,246,241,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+.marca{display:flex;align-items:center;gap:8px;flex:0 0 auto;text-decoration:none}
+.marca img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid var(--dourado)}
+.marca span{font-family:'Cormorant',serif;font-size:17px;line-height:1;color:var(--vinho);white-space:nowrap}
+.marca small{display:block;font-family:'Jost',sans-serif;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--suave)}
+.abas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
+.abas::-webkit-scrollbar{display:none}
+.aba{flex:0 0 auto;border:0;background:transparent;font-family:'Jost',sans-serif;font-size:12.5px;letter-spacing:.04em;color:var(--suave);padding:7px 11px;border-radius:999px;cursor:pointer;transition:.25s}
+.aba.on{background:var(--vinho);color:#fff}
+.zap-topo{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;background:var(--dourado);color:#2b1a10;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 13px;border-radius:999px;box-shadow:0 6px 16px -8px rgba(201,162,75,.9)}
+@media(max-width:720px){.zap-topo span{display:none}.zap-topo{padding:8px 10px}}
+
+/* ---------- trilho ---------- */
+.trilho{display:flex;height:100dvh;width:100vw;will-change:transform;transition:transform .62s cubic-bezier(.76,0,.24,1)}
+.trilho.arrastando{transition:none}
+.painel{flex:0 0 100vw;width:100vw;height:100dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:74px 0 40px;position:relative;perspective:1400px}
+.painel::-webkit-scrollbar{width:0}
+.conteudo{max-width:1080px;margin:0 auto;padding:0 20px}
+.olho{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--dourado);margin:0 0 10px}
+.titulo{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 14px;color:var(--vinho)}
+.sub{color:var(--suave);font-size:15px;line-height:1.6;margin:0 0 22px;max-width:52ch}
+.reveal{opacity:0;transform:translateY(26px) rotateX(6deg);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.painel.ativo .reveal{opacity:1;transform:none}
+.painel.ativo .reveal:nth-child(2){transition-delay:.08s}
+.painel.ativo .reveal:nth-child(3){transition-delay:.16s}
+.painel.ativo .reveal:nth-child(4){transition-delay:.24s}
+.painel.ativo .reveal:nth-child(5){transition-delay:.32s}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:600;letter-spacing:.02em;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn-zap{background:linear-gradient(135deg,#5A1B2E,#7A2A42);color:#fff;box-shadow:0 14px 30px -14px rgba(90,27,46,.9)}
+.btn-zap:hover{transform:translateY(-2px)}
+.btn-linha{background:transparent;color:var(--vinho);border:1.5px solid var(--vinho)}
+.btn-ouro{background:var(--dourado);color:#2b1a10}
+
+/* ---------- início ---------- */
+#inicio{padding:0;display:flex;align-items:flex-end;overflow:hidden}
+.hero-fundo{position:absolute;inset:0;overflow:hidden}
+.hero-fundo img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.08);animation:respira 18s ease-in-out infinite alternate}
+@keyframes respira{from{transform:scale(1.08) translateY(0)}to{transform:scale(1.16) translateY(-10px)}}
+.hero-veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,15,30,.18) 0%,rgba(58,15,30,.05) 35%,rgba(58,15,30,.72) 78%,rgba(58,15,30,.92) 100%)}
+.hero-txt{position:relative;z-index:2;width:100%;max-width:1080px;margin:0 auto;padding:0 22px 46px;color:#fff;transform-style:preserve-3d}
+.hero-txt .olho{color:var(--dourado-claro)}
+.hero-txt h1{font-size:clamp(42px,11vw,86px);line-height:.95;margin:0 0 6px;color:#fff;text-shadow:0 18px 40px rgba(0,0,0,.35)}
+.hero-txt .cargo{font-family:'Caveat',cursive;font-size:clamp(24px,5vw,34px);color:var(--dourado-claro);margin:0 0 14px}
+.hero-txt p{font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.9);max-width:44ch;margin:0 0 22px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px}
+.hero-btns .btn-linha{color:#fff;border-color:rgba(255,255,255,.7)}
+.hero-selo{position:absolute;right:18px;top:86px;z-index:3;width:96px;height:96px;border-radius:50%;background:rgba(251,246,241,.92);display:grid;place-items:center;text-align:center;font-family:'Cormorant',serif;font-size:13px;line-height:1.15;color:var(--vinho);box-shadow:var(--sombra);animation:flutua 6s ease-in-out infinite}
+@keyframes flutua{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@media(max-width:520px){.hero-selo{width:78px;height:78px;font-size:11px;top:78px;right:12px}}
+
+/* ---------- sobre ---------- */
+.sobre-grade{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:34px;align-items:center}
+@media(max-width:760px){.sobre-grade{grid-template-columns:1fr;gap:22px}}
+.foto-3d{position:relative;transform-style:preserve-3d;transition:transform .5s}
+.foto-3d img{border-radius:26px;box-shadow:var(--sombra);aspect-ratio:1/1;object-fit:cover;width:100%}
+.foto-3d::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1.5px solid var(--dourado);border-radius:26px;z-index:-1}
+.lista-check{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.lista-check li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5}
+.lista-check li::before{content:"✦";color:var(--dourado);font-size:13px;margin-top:2px}
+
+/* ---------- serviços ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;perspective:1200px}
+.card{position:relative;background:#fff;border:1px solid var(--linha);border-radius:24px;padding:26px 22px 22px;box-shadow:0 14px 34px -22px rgba(58,15,30,.5);transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.card:hover{transform:translateY(-8px) rotateX(4deg) rotateY(-4deg);box-shadow:0 26px 50px -24px rgba(58,15,30,.55)}
+.card .num{font-family:'Cormorant',serif;font-size:44px;line-height:1;color:var(--areia);position:absolute;top:14px;right:20px}
+.card h3{font-size:24px;margin:0 0 8px;color:var(--vinho)}
+.card p{font-size:14px;line-height:1.55;color:var(--suave);margin:0 0 18px}
+.card .btn{width:100%;padding:12px 18px;font-size:13.5px}
+
+/* ---------- galeria ---------- */
+.mosaico{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;perspective:1200px}
+.mosaico figure{margin:0;position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--sombra);transform-style:preserve-3d;transition:transform .5s}
+.mosaico figure:hover{transform:translateZ(30px) rotateY(-3deg)}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.mosaico figure:hover img{transform:scale(1.06)}
+.m1{grid-column:span 4;aspect-ratio:4/5}
+.m2{grid-column:span 2;aspect-ratio:3/4}
+.m3{grid-column:span 6;aspect-ratio:16/10}
+@media(max-width:640px){.mosaico{grid-template-columns:1fr}.m1,.m2,.m3{grid-column:span 1;aspect-ratio:4/5}}
+.mosaico figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-family:'Caveat',cursive;font-size:22px;text-shadow:0 4px 14px rgba(0,0,0,.6)}
+
+/* ---------- avaliações ---------- */
+.aval-lista{display:grid;gap:12px;margin-bottom:22px}
+.aval{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:16px 18px;box-shadow:0 10px 26px -22px rgba(58,15,30,.6)}
+.aval .nota{color:var(--dourado);letter-spacing:2px;font-size:14px}
+.aval .txt{font-size:14.5px;line-height:1.55;margin:6px 0 6px}
+.aval .quem{font-size:12.5px;color:var(--suave);letter-spacing:.06em;text-transform:uppercase}
+.aval-vazio{background:var(--creme-2);border:1px dashed var(--areia);border-radius:18px;padding:18px;font-size:14px;color:var(--suave);text-align:center}
+.form-aval{background:#fff;border:1px solid var(--linha);border-radius:22px;padding:20px;box-shadow:var(--sombra);display:grid;gap:12px}
+.form-aval label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.form-aval input,.form-aval textarea{width:100%;border:1px solid var(--linha);border-radius:14px;padding:12px 14px;font-family:'Jost',sans-serif;font-size:14.5px;color:var(--texto);background:var(--creme);outline:none}
+.form-aval input:focus,.form-aval textarea:focus{border-color:var(--dourado)}
+.form-aval textarea{min-height:96px;resize:vertical}
+.estrelas{display:flex;gap:6px}
+.estrelas button{border:0;background:transparent;font-size:26px;line-height:1;color:var(--areia);cursor:pointer;padding:0 2px;transition:transform .2s,color .2s}
+.estrelas button.on{color:var(--dourado);transform:scale(1.08)}
+.aviso{font-size:13px;color:var(--suave);min-height:18px}
+
+/* ---------- dúvidas ---------- */
+.faq{display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:16px 18px;box-shadow:0 10px 26px -24px rgba(58,15,30,.6)}
+.faq summary{cursor:pointer;font-family:'Cormorant',serif;font-size:20px;color:var(--vinho);list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--dourado);font-family:'Jost',sans-serif}
+.faq details[open] summary::after{content:"–"}
+.faq p{font-size:14.5px;line-height:1.6;color:var(--suave);margin:10px 0 0}
+
+/* ---------- contato ---------- */
+.contato-caixa{background:linear-gradient(150deg,var(--vinho),var(--vinho-2));color:#fff;border-radius:28px;padding:34px 26px;box-shadow:var(--sombra);text-align:center}
+.contato-caixa h2{font-size:clamp(28px,6vw,42px);margin:0 0 10px;color:#fff}
+.contato-caixa p{color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.6;margin:0 auto 22px;max-width:44ch}
+.contato-caixa .btn-ouro{padding:16px 30px;font-size:15px}
+.contato-info{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.contato-info a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-size:13.5px}
+.rodape{text-align:center;font-size:12px;color:var(--suave);padding:26px 0 6px}
+
+/* ---------- indicador ---------- */
+.pontos{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;display:flex;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(251,246,241,.82);backdrop-filter:blur(10px);border:1px solid var(--linha)}
+.pontos i{width:7px;height:7px;border-radius:50%;background:var(--areia);transition:.3s;cursor:pointer}
+.pontos i.on{background:var(--vinho);width:20px;border-radius:999px}
+.dica{position:fixed;right:14px;bottom:16px;z-index:41;font-size:11.5px;letter-spacing:.08em;color:var(--suave);background:rgba(251,246,241,.85);padding:6px 12px;border-radius:999px;border:1px solid var(--linha);animation:some 6s ease forwards}
+@keyframes some{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media(max-width:640px){.dica{display:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="marca" href="#inicio">
+    <img src="carol.jpg" alt="Carol Aleluia">
+    <span>Carol Aleluia<small>Nails design</small></span>
+  </a>
+  <nav class="abas" id="abas"></nav>
+  <a class="zap-topo" href="https://wa.me/5575999142646" target="_blank" rel="noopener">WhatsApp <span>Agendar</span></a>
+</header>
+
+<main class="trilho" id="trilho">
+
+  <!-- INÍCIO -->
+  <section class="painel" id="inicio" data-nome="Início">
+    <div class="hero-fundo"><img src="hero.jpg" alt="Unhas vermelhas postiça realista feitas por Carol Aleluia"></div>
+    <div class="hero-veu"></div>
+    <div class="hero-selo">Postiças<br>realistas<br>✦</div>
+    <div class="hero-txt">
+      <p class="olho reveal">Taperoá-BA · Jacobina-BA</p>
+      <h1 class="reveal">Carol Aleluia</h1>
+      <p class="cargo reveal">Nails design ✨</p>
+      <p class="reveal">Postiças realistas e esmaltação em gel com acabamento impecável. Elevando sua autoestima, unha por unha.</p>
+      <div class="hero-btns reveal">
+        <a class="btn btn-ouro" href="https://wa.me/5575999142646?text=Oi%2C%20Carol!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+        <button class="btn btn-linha" data-ir="servicos">Ver serviços</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="painel" id="sobre" data-nome="Sobre">
+    <div class="conteudo">
+      <p class="olho reveal">Sobre</p>
+      <h2 class="titulo reveal">Elevando sua autoestima</h2>
+      <div class="sobre-grade">
+        <div class="foto-3d reveal"><img src="carol.jpg" alt="Carol Aleluia, nail designer"></div>
+        <div>
+          <p class="sub reveal">Sou a Carol, nail designer apaixonada por unhas bem feitas. Atendo em <strong>Taperoá-BA</strong> e <strong>Jacobina-BA</strong>, com foco em postiças realistas e esmaltação em gel.</p>
+          <ul class="lista-check reveal">
+            <li>Postiças realistas com formato e comprimento do seu jeito</li>
+            <li>Esmaltação em gel com brilho e durabilidade</li>
+            <li>Atendimento por agendamento, com horário só para você</li>
+            <li>Materiais esterilizados e cuidado em cada detalhe</li>
+          </ul>
+          <a class="btn btn-zap reveal" href="https://wa.me/5575999142646?text=Oi%2C%20Carol!%20Quero%20saber%20mais%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener">Falar com a Carol</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="painel" id="servicos" data-nome="Serviços">
+    <div class="conteudo">
+      <p class="olho reveal">Serviços</p>
+      <h2 class="titulo reveal">O que eu faço</h2>
+      <p class="sub reveal">Escolha o serviço e fale comigo no WhatsApp para combinar horário e valor.</p>
+      <div class="cards">
+        <article class="card reveal">
+          <span class="num">01</span>
+          <h3>Postiça realista</h3>
+          <p>Alongamento com aparência natural, formato e comprimento escolhidos por você.</p>
+          <a class="btn btn-zap" href="https://wa.me/5575999142646?text=Oi%2C%20Carol!%20Quero%20agendar%20posti%C3%A7a%20realista." target="_blank" rel="noopener">Agendar</a>
+        </article>
+        <article class="card reveal">
+          <span class="num">02</span>
+          <h3>Esmaltação em gel</h3>
+          <p>Cor lisa, brilho intenso e durabilidade de semanas, sem lascar.</p>
+          <a class="btn btn-zap" href="https://wa.me/5575999142646?text=Oi%2C%20Carol!%20Quero%20agendar%20esmalta%C3%A7%C3%A3o%20em%20gel." target="_blank" rel="noopener">Agendar</a>
+        </article>
+        <article class="card reveal">
+          <span class="num">03</span>
+          <h3>Pedicure</h3>
+          <p>Cuidado completo dos pés com esmaltação em gel e acabamento delicado.</p>
+          <a class="btn btn-zap" href="https://wa.me/5575999142646?text=Oi%2C%20Carol!%20Quero%20agendar%20pedicure." target="_blank" rel="noopener">Agendar</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="painel" id="galeria" data-nome="Galeria">
+    <div class="conteudo">
+      <p class="olho reveal">Galeria</p>
+      <h2 class="titulo reveal">Trabalhos recentes</h2>
+      <div class="mosaico">
+        <figure class="m1 reveal"><img src="hero.jpg" alt="Postiça realista vermelha"><figcaption>Postiça realista</figcaption></figure>
+        <figure class="m2 reveal"><img src="nail-art-branca.jpg" alt="Nail art branca com detalhes dourados"><figcaption>Nail art</figcaption></figure>
+        <figure class="m3 reveal"><img src="pedicure-gel.jpg" alt="Pedicure em gel"><figcaption>Pedicure em gel</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section class="painel" id="avaliacoes" data-nome="Avaliações">
+    <div class="conteudo">
+      <p class="olho reveal">Avaliações</p>
+      <h2 class="titulo reveal">Quem já passou por aqui</h2>
+      <div class="aval-lista" id="avalLista"></div>
+      <form class="form-aval reveal" id="formAvaliacao">
+        <label>Deixe sua avaliação</label>
+        <div class="estrelas" id="estrelas">
+          <button type="button" data-n="1">★</button><button type="button" data-n="2">★</button><button type="button" data-n="3">★</button><button type="button" data-n="4">★</button><button type="button" data-n="5">★</button>
+        </div>
+        <input id="nomeAvaliacao" type="text" placeholder="Seu nome" maxlength="60">
+        <textarea id="textoAvaliacao" placeholder="Conte como foi seu atendimento" maxlength="400"></textarea>
+        <button class="btn btn-zap" type="submit">Enviar avaliação</button>
+        <div class="aviso" id="avisoAvaliacao"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- DÚVIDAS -->
+  <section class="painel" id="duvidas" data-nome="Dúvidas">
+    <div class="conteudo">
+      <p class="olho reveal">Dúvidas</p>
+      <h2 class="titulo reveal">Perguntas frequentes</h2>
+      <div class="faq">
+        <details class="reveal"><summary>Como agendo meu horário?</summary><p>É só chamar no WhatsApp. Combinamos o dia, o horário e o serviço que você quer.</p></details>
+        <details class="reveal"><summary>Onde você atende?</summary><p>Atendo em Taperoá-BA e Jacobina-BA.</p></details>
+        <details class="reveal"><summary>Quanto tempo dura a postiça realista?</summary><p>Depende do cuidado do dia a dia e do crescimento da unha. Na manutenção eu avalio e te oriento.</p></details>
+        <details class="reveal"><summary>Preciso levar algo?</summary><p>Não. Eu uso meus materiais, esterilizados. Se você tiver preferência de cor ou formato, me conta antes.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="painel" id="contato" data-nome="Contato">
+    <div class="conteudo">
+      <div class="contato-caixa reveal">
+        <p class="olho" style="color:var(--dourado-claro)">Contato</p>
+        <h2>Vamos marcar?</h2>
+        <p>Me chama no WhatsApp que eu te passo os horários disponíveis e tiro suas dúvidas.</p>
+        <a class="btn btn-ouro" href="https://wa.me/5575999142646?text=Oi%2C%20Carol!%20Vim%20pelo%20site%20e%20quero%20agendar." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+        <div class="contato-info">
+          <a href="https://www.instagram.com/carolluxnails/" target="_blank" rel="noopener">@carolluxnails</a>
+          <a href="https://shre.ink/L58U" target="_blank" rel="noopener">Agendamento</a>
+        </div>
+      </div>
+      <p class="rodape">Carol Aleluia | Nails design · Taperoá-BA e Jacobina-BA</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="pontos" id="pontos"></div>
+<div class="dica">deslize para o lado →</div>
+
+<script>
+(function(){
+  var trilho=document.getElementById('trilho');
+  var paineis=[].slice.call(document.querySelectorAll('.painel'));
+  var abas=document.getElementById('abas');
+  var pontos=document.getElementById('pontos');
+  var atual=0;
+
+  paineis.forEach(function(p,i){
+    var b=document.createElement('button');
+    b.className='aba'; b.textContent=p.dataset.nome; b.dataset.i=i;
+    b.addEventListener('click',function(){ir(i);});
+    abas.appendChild(b);
+    var d=document.createElement('i'); d.dataset.i=i;
+    d.addEventListener('click',function(){ir(i);});
+    pontos.appendChild(d);
+  });
+
+  function ir(i,semHash){
+    i=Math.max(0,Math.min(paineis.length-1,i));
+    atual=i;
+    trilho.style.transform='translateX(-'+(i*100)+'vw)';
+    paineis.forEach(function(p,k){p.classList.toggle('ativo',k===i);});
+    [].forEach.call(abas.children,function(b,k){b.classList.toggle('on',k===i);});
+    [].forEach.call(pontos.children,function(d,k){d.classList.toggle('on',k===i);});
+    var b=abas.children[i]; if(b&&b.scrollIntoView){b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}
+    if(!semHash){try{history.replaceState(null,'','#'+paineis[i].id);}catch(e){}}
+    paineis[i].scrollTop=0;
+  }
+
+  document.querySelectorAll('[data-ir]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var id=el.dataset.ir;
+      var k=paineis.findIndex(function(p){return p.id===id;});
+      if(k>=0)ir(k);
+    });
+  });
+
+  // arrastar com o dedo / mouse
+  var x0=0,y0=0,dx=0,arrastando=false,bloqueado=false;
+  trilho.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1)return;
+    x0=e.touches[0].clientX; y0=e.touches[0].clientY; dx=0; arrastando=true; bloqueado=false;
+  },{passive:true});
+  trilho.addEventListener('touchmove',function(e){
+    if(!arrastando)return;
+    var x=e.touches[0].clientX, y=e.touches[0].clientY;
+    var ddx=x-x0, ddy=y-y0;
+    if(!bloqueado && Math.abs(ddy)>Math.abs(ddx) && Math.abs(ddy)>12){bloqueado=true;return;}
+    if(bloqueado)return;
+    dx=ddx;
+    trilho.classList.add('arrastando');
+    trilho.style.transform='translateX(calc(-'+(atual*100)+'vw + '+dx+'px))';
+  },{passive:true});
+  trilho.addEventListener('touchend',function(){
+    if(!arrastando)return; arrastando=false;
+    trilho.classList.remove('arrastando');
+    if(bloqueado){ir(atual,true);return;}
+    if(Math.abs(dx)>60){ ir(dx<0?atual+1:atual-1); } else { ir(atual,true); }
+    dx=0;
+  });
+
+  // mouse (desktop)
+  var md=false,mx=0;
+  trilho.addEventListener('mousedown',function(e){md=true;mx=e.clientX;});
+  window.addEventListener('mouseup',function(e){
+    if(!md)return; md=false;
+    var d=e.clientX-mx;
+    if(Math.abs(d)>80) ir(d<0?atual+1:atual-1);
+  });
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')ir(atual+1);
+    if(e.key==='ArrowLeft')ir(atual-1);
+  });
+
+  // parallax do hero
+  var heroImg=document.querySelector('#inicio .hero-fundo img');
+  paineis[0].addEventListener('scroll',function(){
+    if(heroImg)heroImg.style.transform='translateY('+(paineis[0].scrollTop*0.25)+'px) scale(1.1)';
+  },{passive:true});
+
+  // tilt 3D nos cards
+  document.querySelectorAll('.card,.foto-3d').forEach(function(el){
+    el.addEventListener('mousemove',function(e){
+      var r=el.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+      el.style.transform='translateY(-6px) rotateY('+(px*10)+'deg) rotateX('+(-py*10)+'deg)';
+    });
+    el.addEventListener('mouseleave',function(){el.style.transform='';});
+  });
+
+  // hash inicial
+  var h=(location.hash||'').replace('#','');
+  var k=paineis.findIndex(function(p){return p.id===h;});
+  ir(k>=0?k:0,true);
+
+  // avaliações (ntfy)
+  var TOPICO='carol-aleluia-avaliacoes-8m3k5p';
+  var BASE='https://ntfy.sh/'+TOPICO;
+  var lista=document.getElementById('avalLista');
+  var nota=0;
+  var estrelas=document.getElementById('estrelas');
+  estrelas.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      nota=parseInt(b.dataset.n,10);
+      estrelas.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',parseInt(x.dataset.n,10)<=nota);});
+    });
+  });
+  function render(itens){
+    lista.innerHTML='';
+    if(!itens.length){var d=document.createElement('div');d.className='aval-vazio';d.textContent='Ainda não há avaliações. Seja a primeira a contar como foi!';lista.appendChild(d);return;}
+    itens.forEach(function(a){
+      var el=document.createElement('div');el.className='aval';
+      var n=document.createElement('div');n.className='nota';n.textContent='★★★★★'.slice(0,a.nota);
+      var t=document.createElement('div');t.className='txt';t.textContent=a.texto;
+      var q=document.createElement('div');q.className='quem';q.textContent=a.nome;
+      el.appendChild(n);el.appendChild(t);el.appendChild(q);lista.appendChild(el);
+    });
+  }
+  function carregar(){
+    fetch(BASE+'/json?poll=1',{cache:'no-store'}).then(function(r){return r.text();}).then(function(txt){
+      var itens=[];
+      txt.split('\n').forEach(function(l){
+        if(!l.trim())return;
+        try{var m=JSON.parse(l);if(m.event==='message'&&m.message){var d=JSON.parse(m.message);if(d&&d.texto)itens.push(d);}}catch(e){}
+      });
+      itens.reverse();
+      render(itens);
+    }).catch(function(){render([]);});
+  }
+  document.getElementById('formAvaliacao').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var nome=document.getElementById('nomeAvaliacao').value.trim();
+    var texto=document.getElementById('textoAvaliacao').value.trim();
+    var aviso=document.getElementById('avisoAvaliacao');
+    if(!nome||!texto||!nota){aviso.textContent='Preencha nome, nota e avaliação.';return;}
+    aviso.textContent='Enviando...';
+    fetch(BASE,{method:'POST',body:JSON.stringify({nome:nome,nota:nota,texto:texto})}).then(function(r){
+      if(!r.ok)throw new Error('erro');
+      aviso.textContent='Obrigada pela avaliação!';
+      document.getElementById('formAvaliacao').reset();
+      nota=0;estrelas.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+      carregar();
+    }).catch(function(){aviso.textContent='Não foi possível enviar agora. Tente de novo.';});
+  });
+  carregar();
+})();
+</script>
+</body>
+</html>
