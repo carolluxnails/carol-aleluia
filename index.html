@@ -154,6 +154,14 @@ img{max-width:100%;display:block}
 .dica{position:fixed;right:14px;bottom:16px;z-index:41;font-size:11.5px;letter-spacing:.08em;color:var(--suave);background:rgba(251,246,241,.85);padding:6px 12px;border-radius:999px;border:1px solid var(--linha);animation:some 6s ease forwards}
 @keyframes some{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}
 @media(max-width:640px){.dica{display:none}}
+
+.trilho{touch-action:pan-y}
+.seta{position:fixed;top:50%;transform:translateY(-50%);z-index:45;width:42px;height:42px;border-radius:50%;border:1px solid var(--linha);background:rgba(251,246,241,.92);color:var(--vinho);font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(58,15,30,.18);transition:opacity .25s,transform .25s;padding:0}
+.seta.esq{left:10px}
+.seta.dir{right:10px}
+.seta:hover{transform:translateY(-50%) scale(1.08)}
+.seta[disabled]{opacity:.25;pointer-events:none}
+@media(max-width:640px){.seta{width:38px;height:38px;font-size:22px;top:auto;bottom:58px;transform:none}.seta:hover{transform:none}.seta.esq{left:12px}.seta.dir{right:12px}}
 </style>
 </head>
 <body>
@@ -302,6 +310,8 @@ img{max-width:100%;display:block}
 </main>
 
 <div class="pontos" id="pontos"></div>
+<button class="seta esq" id="setaEsq" aria-label="Aba anterior">‹</button>
+<button class="seta dir" id="setaDir" aria-label="Próxima aba">›</button>
 <div class="dica">deslize para o lado →</div>
 
 <script>
@@ -332,6 +342,8 @@ img{max-width:100%;display:block}
     var b=abas.children[i]; if(b&&b.scrollIntoView){b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}
     if(!semHash){try{history.replaceState(null,'','#'+paineis[i].id);}catch(e){}}
     paineis[i].scrollTop=0;
+    if(setaEsq)setaEsq.disabled=(i<=0);
+    if(setaDir)setaDir.disabled=(i>=paineis.length-1);
   }
 
   document.querySelectorAll('[data-ir]').forEach(function(el){
@@ -342,37 +354,55 @@ img{max-width:100%;display:block}
     });
   });
 
+  var setaEsq=document.getElementById('setaEsq'), setaDir=document.getElementById('setaDir');
+  setaEsq.addEventListener('click',function(){ir(atual-1);});
+  setaDir.addEventListener('click',function(){ir(atual+1);});
+
   // arrastar com o dedo / mouse
-  var x0=0,y0=0,dx=0,arrastando=false,bloqueado=false;
+  var x0=0,y0=0,dx=0,t0=0,arrastando=false,bloqueado=false;
   trilho.addEventListener('touchstart',function(e){
     if(e.touches.length!==1)return;
-    x0=e.touches[0].clientX; y0=e.touches[0].clientY; dx=0; arrastando=true; bloqueado=false;
+    x0=e.touches[0].clientX; y0=e.touches[0].clientY; dx=0; t0=Date.now(); arrastando=true; bloqueado=false;
   },{passive:true});
   trilho.addEventListener('touchmove',function(e){
     if(!arrastando)return;
     var x=e.touches[0].clientX, y=e.touches[0].clientY;
     var ddx=x-x0, ddy=y-y0;
-    if(!bloqueado && Math.abs(ddy)>Math.abs(ddx) && Math.abs(ddy)>12){bloqueado=true;return;}
+    if(!bloqueado){
+      if(Math.abs(ddx)<8 && Math.abs(ddy)<8) return;
+      if(Math.abs(ddy)>Math.abs(ddx)*1.2){bloqueado=true;return;}
+    }
     if(bloqueado)return;
+    if(e.cancelable) e.preventDefault();
     dx=ddx;
     trilho.classList.add('arrastando');
     trilho.style.transform='translateX(calc(-'+(atual*100)+'vw + '+dx+'px))';
-  },{passive:true});
+  },{passive:false});
   trilho.addEventListener('touchend',function(){
     if(!arrastando)return; arrastando=false;
     trilho.classList.remove('arrastando');
     if(bloqueado){ir(atual,true);return;}
-    if(Math.abs(dx)>60){ ir(dx<0?atual+1:atual-1); } else { ir(atual,true); }
+    var dt=Math.max(1,Date.now()-t0);
+    var vel=Math.abs(dx)/dt;
+    var lim=Math.min(90, window.innerWidth*0.18);
+    if(Math.abs(dx)>lim || (Math.abs(dx)>30 && vel>0.35)){ ir(dx<0?atual+1:atual-1); } else { ir(atual,true); }
     dx=0;
   });
+  trilho.addEventListener('touchcancel',function(){ if(arrastando){arrastando=false;trilho.classList.remove('arrastando');ir(atual,true);} });
 
   // mouse (desktop)
-  var md=false,mx=0;
-  trilho.addEventListener('mousedown',function(e){md=true;mx=e.clientX;});
+  var md=false,mx=0,mx0=0;
+  trilho.addEventListener('mousedown',function(e){md=true;mx=e.clientX;mx0=e.clientX;});
+  window.addEventListener('mousemove',function(e){
+    if(!md)return;
+    var d=e.clientX-mx0;
+    if(Math.abs(d)>6){trilho.classList.add('arrastando');trilho.style.transform='translateX(calc(-'+(atual*100)+'vw + '+d+'px))';}
+  });
   window.addEventListener('mouseup',function(e){
     if(!md)return; md=false;
-    var d=e.clientX-mx;
-    if(Math.abs(d)>80) ir(d<0?atual+1:atual-1);
+    trilho.classList.remove('arrastando');
+    var d=e.clientX-mx0;
+    if(Math.abs(d)>80) ir(d<0?atual+1:atual-1); else ir(atual,true);
   });
 
   document.addEventListener('keydown',function(e){
